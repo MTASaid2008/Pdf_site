@@ -118,6 +118,31 @@ try {
     <button id="rn-go" disabled>سمّ الملف ✏️</button>
     <div class="status" id="rn-status"></div>
   </section>
+
+  <section class="card" id="card-crop">
+    <h2>📐 قص الصفحات</h2>
+    <p>اقطعوا هوامش من كل الصفحات. اكتبوا نسبة مئوية: رقم واحد لكل الجهات (مثلًا <bdi>10</bdi>) أو أربعة أرقام: أعلى، أسفل، يمين، شمال (مثلًا <bdi>10,10,5,5</bdi>).</p>
+    <input type="file" id="cr-file" accept="application/pdf">
+    <input type="text" id="cr-m" inputmode="text" dir="ltr" placeholder="10">
+    <button id="cr-go" disabled>قص 📐</button>
+    <div class="status" id="cr-status"></div>
+  </section>
+
+  <section class="card" id="card-p2i">
+    <h2>📸 PDF لصور</h2>
+    <p>كل صفحة بتتحول لصورة JPG (لحد ٣٠ صفحة). تقدروا تحمّلوا الكل ZIP أو كل صورة لوحدها.</p>
+    <input type="file" id="p2i-file" accept="application/pdf">
+    <button id="p2i-go" disabled>حوّل لصور 📸</button>
+    <div class="status" id="p2i-status"></div>
+  </section>
+
+  <section class="card" id="card-compress">
+    <h2>🗜 ضغط بسيط</h2>
+    <p>بنحوّل كل صفحة لصورة مضغوطة فالحجم بيقل، بس النص مش هيفضل قابل للتحديد أو البحث. مناسب للملفات الممسوحة ضوئيًا.</p>
+    <input type="file" id="cp-file" accept="application/pdf">
+    <button id="cp-go" disabled>اضغط 🗜</button>
+    <div class="status" id="cp-status"></div>
+  </section>
 </main>
 
 <footer>
@@ -129,5 +154,6 @@ try {
 <script src="app.js"></script>
 <script src="app2.js"></script>
 <script src="app3.js"></script>
+<script src="app4.js"></script>
 </body>
-</html>
+  </html>
