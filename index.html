@@ -43,6 +43,45 @@
     <button id="wm-go" disabled>ضع العلامة 💧</button>
     <div class="status" id="wm-status"></div>
   </section>
+
+  <section class="card" id="card-i2p">
+    <h2>🖼 صور لـ PDF</h2>
+    <p>اختاروا صور (PNG أو JPG) وهنحوّلها لملف PDF، كل صورة في صفحة.</p>
+    <input type="file" id="i2p-files" accept="image/png,image/jpeg" multiple>
+    <div class="list" id="i2p-list"></div>
+    <button id="i2p-go" disabled>حوّل لـ PDF 🖼</button>
+    <div class="status" id="i2p-status"></div>
+  </section>
+
+  <section class="card" id="card-rotate">
+    <h2>🔄 تدوير الصفحات</h2>
+    <p>اختاروا ملف وزاوية التدوير — هيتطبّق على كل الصفحات.</p>
+    <input type="file" id="rt-file" accept="application/pdf">
+    <select id="rt-deg">
+      <option value="90">٩٠ درجة (يمين)</option>
+      <option value="180">١٨٠ درجة (مقلوب)</option>
+      <option value="270">٢٧٠ درجة (شمال)</option>
+    </select>
+    <button id="rt-go" disabled>دوّر 🔄</button>
+    <div class="status" id="rt-status"></div>
+  </section>
+
+  <section class="card" id="card-reorder">
+    <h2>🗂 ترتيب وحذف الصفحات</h2>
+    <p>اكتبوا أرقام الصفحات بالترتيب الجديد مفصولة بفواصل، مثلًا: <bdi>3,1,2</bdi> — أي رقم مش مكتوب هيتمسح.</p>
+    <input type="file" id="ro-file" accept="application/pdf">
+    <input type="text" id="ro-order" dir="ltr" placeholder="3,1,2">
+    <button id="ro-go" disabled>رتّب 🗂</button>
+    <div class="status" id="ro-status"></div>
+  </section>
+
+  <section class="card" id="card-numbers">
+    <h2>🔢 أرقام الصفحات</h2>
+    <p>هنضيف رقم الصفحة تحت في النص على كل صفحة بالشكل ده: <bdi>1 / 5</bdi></p>
+    <input type="file" id="pn-file" accept="application/pdf">
+    <button id="pn-go" disabled>ضع الأرقام 🔢</button>
+    <div class="status" id="pn-status"></div>
+  </section>
 </main>
 
 <footer>
@@ -52,5 +91,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="app.js"></script>
+<script src="app2.js"></script>
 </body>
 </html>
