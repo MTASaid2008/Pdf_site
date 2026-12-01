@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أدوات PDF — مجانًا على موبايلك</title>
 <meta name="description" content="ادمج وقسّم وضع علامة مائية على ملفات PDF من موبايلك، مجانًا ومن غير ما الملفات تسيب جهازك.">
+<script>
+try {
+  var _t = localStorage.getItem('pdfsite-theme');
+  if (_t) document.documentElement.setAttribute('data-theme', _t);
+} catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
+  <button id="theme-toggle" aria-label="تبديل المظهر" title="فاتح / معتم">☀️</button>
   <h1>📄 أدوات PDF</h1>
-  <p class="sub">كل حاجة بتتعمل على جهازك نفسه — ملفاتك مش بتتبعت لأي سيرفر 🔒</p>
   <a class="botbtn" href="https://t.me/MyPDF_HelperBot" target="_blank" rel="noopener">🤖 افتح البوت على تيليجرام</a>
 </header>
 
@@ -82,6 +91,33 @@
     <button id="pn-go" disabled>ضع الأرقام 🔢</button>
     <div class="status" id="pn-status"></div>
   </section>
+
+  <section class="card" id="card-cover">
+    <h2>🖇 إضافة غلاف</h2>
+    <p>صورة من عندكم تتحط كأول صفحة في الملف.</p>
+    <input type="file" id="cv-file" accept="application/pdf">
+    <label class="lbl">صورة الغلاف (PNG أو JPG):</label>
+    <input type="file" id="cv-img" accept="image/png,image/jpeg">
+    <button id="cv-go" disabled>ركّب الغلاف 🖇</button>
+    <div class="status" id="cv-status"></div>
+  </section>
+
+  <section class="card" id="card-extract">
+    <h2>🌆 استخراج الصور</h2>
+    <p>يطلّع صور JPEG المدمجة جوه الملف كملفات منفصلة. (صيغ تانية زي PNG المضغوطة مش متاحة في المسار المجاني)</p>
+    <input type="file" id="ex-file" accept="application/pdf">
+    <button id="ex-go" disabled>استخرج الصور 🌆</button>
+    <div class="status" id="ex-status"></div>
+  </section>
+
+  <section class="card" id="card-rename">
+    <h2>✏️ إعادة تسمية</h2>
+    <p>نفس الملف بالظبط، بس باسم جديد من اختياركم.</p>
+    <input type="file" id="rn-file" accept="application/pdf">
+    <input type="text" id="rn-name" placeholder="الاسم الجديد.pdf">
+    <button id="rn-go" disabled>سمّ الملف ✏️</button>
+    <div class="status" id="rn-status"></div>
+  </section>
 </main>
 
 <footer>
@@ -92,5 +128,6 @@
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="app.js"></script>
 <script src="app2.js"></script>
+<script src="app3.js"></script>
 </body>
 </html>
