@@ -67,14 +67,34 @@ function readBuf(f){
   });
 }
 function st(el, msg, cls){ el.textContent = msg; el.className = 'status ' + (cls || ''); }
-function download(bytes, name){
-  var blob = new Blob([bytes], {type: 'application/pdf'});
+function makeDl_(bytes, name){
+  var url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
   var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = name;
   document.body.appendChild(a);
   a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  setTimeout(function(){ a.remove(); }, 4000);
+  return url;
+}
+// رسالة نجاح + رابط تحميل ظاهر (للموبايل والمتصفحات اللي بتمنع التنزيل التلقائي)
+function stOk_(el, msg, url, name){
+  el.className = 'status ok';
+  el.textContent = msg;
+  el.appendChild(document.createElement('br'));
+  var l = document.createElement('a');
+  l.href = url;
+  l.download = name;
+  l.target = '_blank';
+  l.rel = 'noopener';
+  l.textContent = '⬇️ لو الملف ما نزّلش لوحده، دوسوا هنا لتحميله';
+  l.style.cssText = 'display:inline-block;background:#16a34a;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px';
+  el.appendChild(l);
+  el.appendChild(document.createElement('br'));
+  var h = document.createElement('span');
+  h.textContent = 'لو الرابط مش بيفتح: افتحوا الموقع من متصفح كروم مش من جوه تيليجرام.';
+  h.style.cssText = 'font-size:12px;color:#94a3b8';
+  el.appendChild(h);
 }
 function parseRange(s){
   var m = String(s || '').trim().match(/^(\d+)\s*-\s*(\d+)$/) || String(s || '').trim().match(/^(\d+)$/);
@@ -103,8 +123,8 @@ function init(){
         var bufs = [];
         for (var i = 0; i < fs.length; i++) bufs.push(await readBuf(fs[i]));
         var bytes = await mergeBufs(bufs);
-        download(bytes, 'merged.pdf');
-        st(mgSt, 'اتفضل الملف المدموج 🎉 اتنزّل عندك.', 'ok');
+        var url = makeDl_(bytes, 'merged.pdf');
+        stOk_(mgSt, 'اتفضلوا الملف المدموج 🎉', url, 'merged.pdf');
       } catch (e){
         st(mgSt, '😔 حصلت مشكلة — اتأكدوا إن كل الملفات PDF سليمة.', 'err');
       }
@@ -125,8 +145,8 @@ function init(){
       st(spSt, '⏳ بنقسّم...', 'busy');
       try {
         var bytes = await splitBuf(await readBuf(spF.files[0]), r.from, r.to);
-        download(bytes, 'split.pdf');
-        st(spSt, 'اتفضل الجزء المطلوب 🎉 اتنزّل عندك.', 'ok');
+        var url = makeDl_(bytes, 'split.pdf');
+        stOk_(spSt, 'اتفضلوا الجزء المطلوب 🎉', url, 'split.pdf');
       } catch (e){
         st(spSt, e === 'range' ? '😔 النطاق ده خارج عدد صفحات الملف.' : '😔 حصلت مشكلة — اتأكدوا إن الملف PDF سليم.', 'err');
       }
@@ -155,8 +175,8 @@ function init(){
           isPng = /png/i.test(wmL.files[0].type || wmL.files[0].name);
         }
         var bytes = await wmBuf(await readBuf(wmF.files[0]), wmT.value.trim(), logoBuf, isPng);
-        download(bytes, 'watermarked.pdf');
-        st(wmSt, 'اتفضل الملف بالعلامة 🎉 اتنزّل عندك.', 'ok');
+        var url = makeDl_(bytes, 'watermarked.pdf');
+        stOk_(wmSt, 'اتفضلوا الملف بالعلامة 🎉', url, 'watermarked.pdf');
       } catch (e){
         st(wmSt, '😔 حصلت مشكلة — اتأكدوا إن الملف PDF سليم والنص إنجليزي.', 'err');
       }
